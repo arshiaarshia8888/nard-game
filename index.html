@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1d12">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>تخته نرد با مربی</title>
+<meta name="claude:search" content="بازی تخته نرد سنتی (بک‌گمون) با رابط فارسی و مربی آموزشی داخل بازی. در حین بازی مقابل کامپیوتر، قانون‌ها مثل تاس، حرکت، زدن مهره و بیرون بردن مهره مرحله به مرحله توضیح داده می‌شوند. صفحه چوبی با مهره‌های عاجی و سیاه.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f1e9da;--ink:#2a1d12;--card:#e2d5bb;--acc:#8c2f1f;--btn:#2a1d12;--btnt:#f1e9da;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110b;--ink:#efe4cf;--card:#2a2016;--acc:#e07a5f;--btn:#efe4cf;--btnt:#17110b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17110b;--ink:#efe4cf;--card:#2a2016;--acc:#e07a5f;--btn:#efe4cf;--btnt:#17110b;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;box-sizing:border-box}
+h1{margin:0;font-size:1.7rem;font-weight:900}
+.coach{background:var(--card);border-radius:12px;padding:12px 14px;width:min(96vw,560px);box-sizing:border-box;line-height:1.9;min-height:5.5em;display:flex;flex-direction:column;gap:8px}
+.coach[hidden]{display:none}
+.coach p{margin:0}
+.stage{perspective:800px;width:min(96vw,560px);padding:6px 0 18px}svg{width:100%;display:block;border-radius:12px;direction:ltr;transform:rotateX(20deg);transform-origin:50% 100%;box-shadow:0 26px 30px -14px rgba(0,0,0,.65),0 0 0 6px #2b1a0e}
+button{font:inherit;font-weight:700;background:var(--btn);color:var(--btnt);border:0;border-radius:10px;padding:8px 16px;cursor:pointer}
+button[hidden]{display:none}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;width:min(96vw,560px)}
+.dice{display:flex;gap:8px;min-width:3em;justify-content:center}.die{font-size:2.3rem;line-height:1;color:#1d1a17;background:linear-gradient(145deg,#fffaf0,#d6c9aa);border-radius:10px;padding:2px 4px;box-shadow:0 4px 0 #a8996f,0 8px 10px rgba(0,0,0,.35)}details{width:min(96vw,560px);background:var(--card);border-radius:12px;padding:8px 14px;box-sizing:border-box;line-height:1.9}summary{font-weight:700;cursor:pointer}details ul{margin:6px 0;padding-inline-start:20px}
+.alt{background:var(--card);color:var(--ink)}
+#st{font-weight:700;font-size:1.05rem;text-align:center}:root{--w:min(calc(100vw - 12px),860px)}body{padding:8px 6px}.coach,.row,details,.stage{width:var(--w)}.stage{perspective:1400px}.coach{font-size:1.05rem}svg{transform:rotateX(12deg)}.die{font-size:3rem}button{font-size:1.05rem;padding:10px 18px}@media(min-width:700px){.coach{font-size:1.15rem}h1{font-size:2.1rem}}
+</style>
+</head>
+<body>
+<h1>تخته نرد</h1>
+<div class="coach" id="coach"><p id="ct"></p><div class="row" style="justify-content:flex-start"><button id="nx">بعدی</button></div></div>
+<div class="stage"><svg id="bd" viewBox="0 -18 520 376" role="img" aria-label="صفحه تخته نرد"></svg></div>
+<div class="row"><span id="st"></span><span class="dice" id="dc"></span></div>
+<div class="row">
+<button id="roll">تاس بنداز</button>
+<button id="offb" hidden>بیرون ببر</button>
+<button class="alt" id="tg">آموزش: روشن</button>
+<button class="alt" id="nw">بازی جدید</button>
+</div>
+<div class="row"><b id="sc"></b></div>
+<details><summary>امتیازدهی و مارس</summary><ul><li>برد ساده: ۱ امتیاز.</li><li>مارس: برنده بشی در حالی که حریف هنوز حتی یک مهره هم بیرون نبرده؛ ۲ امتیاز.</li><li>بک‌گمون (مارس کامل): علاوه بر مارس، حریف هنوز مهره‌ای وسط صفحه یا تو خانه‌ی برنده داشته باشه؛ ۳ امتیاز.</li><li>مسابقه تا ۵ امتیاز ادامه داره. اسم‌ها و امتیازها بین شهرها کمی فرق می‌کنن؛ این‌جا قانون رایج رو داریم.</li></ul></details>
+<details><summary>تاس‌های معروف و حرکت‌هاشون</summary><p style="margin:4px 0">«۸ به ۵» یعنی یک مهره از خانه‌ی ۸ به خانه‌ی ۵ (شماره‌ها روی صفحه نوشته شده). این‌ها حرکت‌های شروع بازی‌ان:</p><ul><li>۳-۱: ۸ به ۵ و ۶ به ۵ (خانه‌ی ۵ بسته می‌شه)</li><li>۴-۲: ۸ به ۴ و ۶ به ۴</li><li>۵-۳: ۸ به ۳ و ۶ به ۳</li><li>۶-۱: ۱۳ به ۷ و ۸ به ۷ (خانه‌ی پل)</li><li>۶-۵: ۲۴ به ۱۳ (پرش عاشق)</li><li>۶-۴: ۲۴ به ۱۴</li><li>۶-۳: ۲۴ به ۱۸ و ۱۳ به ۱۰</li><li>۶-۲: ۲۴ به ۱۸ و ۱۳ به ۱۱</li><li>۵-۴: ۲۴ به ۲۰ و ۱۳ به ۸</li><li>۴-۳: ۲۴ به ۲۰ و ۱۳ به ۱۰</li><li>جفت‌ها: ۶-۶ دو مهره ۲۴ به ۱۸ و دو مهره ۱۳ به ۷؛ ۵-۵ دو مهره ۱۳ به ۳؛ ۴-۴ دو مهره ۲۴ به ۲۰ و دو مهره ۱۳ به ۹؛ ۳-۳ دو مهره ۸ به ۵ و دو مهره ۶ به ۳</li></ul></details>
+<script>
+const $=id=>document.getElementById(id),fa=n=>n.toLocaleString('fa-IR'),D='⚀⚁⚂⚃⚄⚅';
+const INTRO=[
+'سلام! من مربی توام. هدف بازی: ۱۵ مهره‌ی عاجی‌ات رو تا خانه‌ی خودت (پایین سمت راست) بیاری و همه رو بیرون ببری. مهره‌ها خلاف جهت عقربه‌های ساعت می‌چرخن: از بالا-راست به چپ، پایین، و بعد راست.',
+'هر نوبت دو تاس می‌ندازی و هر عدد یک حرکت جداست. می‌تونی هر دو عدد رو با یک مهره بازی کنی یا با دو مهره‌ی مختلف. اگه جفت بیاد (مثلاً ۴ و ۴) چهار بار حرکت داری.',
+'برای حرکت، روی مهره‌ات بزن؛ خانه‌های مجاز سبز می‌شن. خانه‌ای که حریف دو مهره یا بیشتر روش داره «بسته»ست و نمی‌تونی بری اونجا.',
+'اگه حریف روی یک خانه فقط یک مهره (تک) داشته باشه، می‌تونی بری روش و اون رو «بزنی». مهره‌ی زده‌شده می‌ره وسط صفحه و باید اول برگرده. مهره‌های تک خودت هم در خطرن؛ جفت‌شون کن تا امن باشن.',
+'وقتی هر ۱۵ مهره‌ات تو خانه‌های ۱ تا ۶ (خانه‌ی خودت) رسیدن، می‌تونی بیرونشون ببری. هر کی اول همه‌ی مهره‌هاش رو بیرون ببره، برنده‌ست. حالا نوبت امتیازدهیه.','امتیازدهی: برد ساده ۱ امتیاز. اگه تا آخر بازی حریف حتی یک مهره هم بیرون نبرده باشه، «مارس» می‌شه و ۲ امتیاز می‌گیری. اگه علاوه بر اون هنوز مهره‌ای وسط یا تو خانه‌ی تو مونده باشه، «بک‌گمون»ه و ۳ امتیاز. مسابقه تا ۵ امتیازه. تاس بنداز!'];
+const OPEN={'3-1':'حرکت معروف: ۸ به ۵ و ۶ به ۵؛ خانه‌ی ۵ رو می‌بندی (مهم‌ترین خانه‌ی شروع).','4-2':'حرکت معروف: ۸ به ۴ و ۶ به ۴؛ خانه‌ی ۴ بسته می‌شه.','5-3':'حرکت معروف: ۸ به ۳ و ۶ به ۳؛ خانه‌ی ۳ بسته می‌شه.','6-1':'حرکت معروف: ۱۳ به ۷ و ۸ به ۷؛ «خانه‌ی پل» (۷) رو می‌بندی.','6-5':'«پرش عاشق»: یه مهره از ۲۴ مستقیم به ۱۳ می‌پره؛ امنه و عقب‌ماندگی‌ات رو جبران می‌کنه.','6-4':'معمولاً: ۲۴ به ۱۴.','6-3':'معمولاً: ۲۴ به ۱۸ و ۱۳ به ۱۰.','6-2':'معمولاً: ۲۴ به ۱۸ و ۱۳ به ۱۱.','5-4':'معمولاً: ۲۴ به ۲۰ و ۱۳ به ۸.','5-2':'معمولاً: ۱۳ به ۱۱ و ۱۳ به ۸.','5-1':'معمولاً: ۱۳ به ۸ و ۲۴ به ۲۳.','4-3':'معمولاً: ۲۴ به ۲۰ و ۱۳ به ۱۰.','4-1':'معمولاً: ۲۴ به ۲۳ و ۱۳ به ۹.','3-2':'معمولاً: ۲۴ به ۲۱ و ۱۳ به ۱۱.','2-1':'معمولاً: ۱۳ به ۱۱ و ۶ به ۵.','6-6':'جفت ۶: دو مهره ۲۴ به ۱۸ و دو مهره ۱۳ به ۷.','5-5':'جفت ۵: دو مهره از ۱۳ به ۸ و بعد از ۸ به ۳ (خانه‌ی ۳ بسته می‌شه).','4-4':'جفت ۴: دو مهره ۲۴ به ۲۰ و دو مهره ۱۳ به ۹.','3-3':'جفت ۳: دو مهره ۸ به ۵ و دو مهره ۶ به ۳.','2-2':'جفت ۲: دو مهره ۱۳ به ۱۱ و دو مهره ۶ به ۴.','1-1':'جفت ۱: دو مهره ۸ به ۷ و دو مهره ۶ به ۵.'};
+let sc=[0,0],b,turn,dice,sel,over,busy,tips=true,seen,ii;
+function init(){if(sc[0]>=5||sc[1]>=5)sc=[0,0];score();b={p:Array(25).fill(0),bar:[0,0],off:[0,0]};
+b.p[24]=2;b.p[13]=5;b.p[8]=3;b.p[6]=5;b.p[1]=-2;b.p[12]=-5;b.p[17]=-3;b.p[19]=-5;
+turn=1;dice=[];sel=null;over=false;busy=false;seen={};ii=0;intro();render()}
+function say(t){if(!tips)return;$('ct').textContent=t;$('coach').hidden=false;$('nx').hidden=true}
+function tip(k,t){if(seen[k])return;seen[k]=1;say(t)}
+function intro(){if(!tips)return;$('coach').hidden=false;$('ct').textContent=INTRO[ii];$('nx').hidden=ii>=INTRO.length-1;$('nx').textContent='بعدی'}
+$('nx').onclick=()=>{ii++;intro()};
+$('tg').onclick=()=>{tips=!tips;$('tg').textContent='آموزش: '+(tips?'روشن':'خاموش');$('coach').hidden=!tips;if(tips&&!seen.x)intro()};
+$('nw').onclick=init;
+function moves(b,s,d){const r=[],bi=s==1?0:1,own=i=>s*b.p[i],blk=i=>own(i)<=-2;
+if(b.bar[bi]>0){const t=s==1?25-d:d;if(!blk(t))r.push({f:'bar',t});return r}
+let home=true;for(let i=1;i<=24;i++){const inH=s==1?i<=6:i>=19;if(!inH&&own(i)>0)home=false}
+for(let i=1;i<=24;i++){if(own(i)<=0)continue;const t=i-s*d;
+if(t<1||t>24){if(!home)continue;const exact=s==1?t==0:t==25;let far=false;
+for(let j=1;j<=24;j++){if(own(j)>0&&(s==1?j>i:j<i))far=true}
+if(exact||!far)r.push({f:i,t:'off'})}else if(!blk(t))r.push({f:i,t})}
+return r}
+function apply(b,s,m){const n=JSON.parse(JSON.stringify(b)),bi=s==1?0:1;
+if(m.f=='bar')n.bar[bi]--;else n.p[m.f]-=s;
+if(m.t=='off')n.off[bi]++;else{if(s*n.p[m.t]==-1){n.p[m.t]=0;n.bar[1-bi]++}n.p[m.t]+=s}return n}
+function dests(f){const o=[];[...new Set(dice)].forEach(d=>moves(b,1,d).filter(m=>m.f===f).forEach(m=>o.push({t:m.t,d})));return o}
+const col=p=>p<=12?(p>=7?12-p:13-p):(p<=18?p-13:p-12);
+function chk(x,y,s,ring){return `<circle cx="${x}" cy="${y+5}" r="16" fill="#00000066" pointer-events="none"/><circle cx="${x}" cy="${y+3}" r="16" fill="${s==1?'#a89c80':'#000'}" stroke="#8a6a2a" stroke-width="2" pointer-events="none"/><circle cx="${x}" cy="${y}" r="16" fill="url(#g${s==1?'w':'k'})" stroke="#b8903f" stroke-width="2" pointer-events="none"/><circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${s==1?'#cdbf9f':'#3a352f'}" stroke-width="1.5" pointer-events="none"/>`+(ring?`<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#3ddc84" stroke-width="3" stroke-dasharray="5 3" pointer-events="none"/>`:'')}
+function render(){
+const ds=sel!=null?dests(sel).map(x=>x.t):[];let s='<defs><radialGradient id="gw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#c9bc98"/></radialGradient><radialGradient id="gk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5a544c"/><stop offset="1" stop-color="#0d0c0b"/></radialGradient><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a4426"/><stop offset="1" stop-color="#3a2415"/></linearGradient><linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c98f"/><stop offset="1" stop-color="#b58a4e"/></linearGradient><linearGradient id="t0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4442f"/><stop offset="1" stop-color="#6a1f12"/></linearGradient></defs><rect x="0" y="-18" width="520" height="376" fill="url(#gb)"/><rect x="2" y="-16" width="516" height="372" fill="none" stroke="#d9b96e" stroke-opacity=".5" stroke-width="2" pointer-events="none"/>',hit='',ck='',hl='';
+for(let i=1;i<=24;i++){const c=col(i),top=i>=13,x=c*40;
+s+=`<polygon points="${top?`${x},0 ${x+40},0 ${x+20},140`:`${x},340 ${x+40},340 ${x+20},200`}" fill="url(#t${i%2})" pointer-events="none"/><text x="${x+20}" y="${top?-5:352}" font-size="13" text-anchor="middle" fill="#e8d9b8" opacity=".8" pointer-events="none">${i}</text>`;
+hit+=`<rect data-p="${i}" x="${x}" y="${top?0:170}" width="40" height="170" fill="transparent"/>`;
+if(ds.includes(i))hl+=`<rect x="${x}" y="${top?0:170}" width="40" height="170" fill="rgba(61,220,132,.4)" pointer-events="none"/>`;
+const n=Math.abs(b.p[i]),sd=Math.sign(b.p[i]),st=n<=5?32:Math.floor(128/(n-1));
+for(let k=0;k<n;k++)ck+=chk(x+20,top?18+k*st:322-k*st,sd,sel===i&&k==n-1)}
+s+=`<rect data-p="bar" x="240" y="0" width="40" height="340" fill="#2c1b0f"/>`;
+for(let k=0;k<b.bar[0];k++)ck+=chk(260,200+k*30,1,sel==='bar'&&k==b.bar[0]-1);
+for(let k=0;k<b.bar[1];k++)ck+=chk(260,140-k*30,-1,0);
+$('bd').innerHTML=s+hit+hl+ck;
+$('dc').innerHTML=dice.map(d=>`<span class="die">${D[d-1]}</span>`).join('');
+$('offb').hidden=!ds.includes('off');
+$('roll').disabled=!(turn==1&&!dice.length&&!over&&!busy);
+$('st').textContent=over?'':`بیرون‌رفته: تو ${fa(b.off[0])} | حریف ${fa(b.off[1])}`+(b.bar[0]?` | مهره‌ی زده‌شده‌ی تو: ${fa(b.bar[0])}`:'')}
+let AC;function snd(f,t){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+t)}catch(e){}}
+function can(){return dice.some(d=>moves(b,1,d).length)}
+$('roll').onclick=()=>{if(turn!=1||dice.length||over)return;snd(330,.12);
+const a=1+Math.floor(Math.random()*6),c=1+Math.floor(Math.random()*6);dice=a==c?[a,a,a,a]:[a,c];sel=null;render();
+if(!can()){tip('stuck','هیچ حرکت مجازی نداری (راه‌ها بسته‌ست). این اتفاق می‌افته؛ نوبت می‌گذره.');say('هیچ حرکت مجازی نداری (راه‌ها بسته‌ست). نوبت به حریف می‌رسه.');busy=true;setTimeout(endTurn,1800);return}
+const key=Math.max(a,c)+'-'+Math.min(a,c),first=!seen.first;seen.first=1;if(first&&OPEN[key]){seen.dice=1;seen.dbl=1;say('تاس‌ها: '+fa(a)+' و '+fa(c)+'. این یه شروع معروفه! '+OPEN[key]+' بعد روی مهره‌ات بزن و همین رو بازی کن.')}
+if(a==c)tip('dbl','جفت آوردی! چهار حرکت داری، هر کدوم به اندازه‌ی '+fa(a)+'.');
+tip('dice','تاس‌ها: '+fa(a)+' و '+fa(c)+'. روی یکی از مهره‌های عاجی‌ات بزن تا خانه‌های مجاز سبز بشن.');
+if(b.bar[0])tip('bar','مهره‌ات زده شده! اول باید اون رو از وسط به خانه‌های ۱۹ تا ۲۴ (بالا-راست) برگردونی. روی مهره‌ی وسط بزن.')};
+function endTurn(){sel=null;dice=[];busy=false;if(over)return;if(turn==1){turn=-1;busy=true;render();setTimeout(ai,700)}else{turn=1;render()}}
+function score(){$('sc').textContent='امتیاز مسابقه (تا ۵): تو '+fa(sc[0])+' — حریف '+fa(sc[1])}
+function win(w){over=true;dice=[];const lo=w==1?1:0;let pts=1,k='برد ساده، ۱ امتیاز';
+if(b.off[lo]==0){const bg=w==1?(b.bar[1]>0||b.p.some((c,i)=>i>=1&&i<=6&&c<0)):(b.bar[0]>0||b.p.some((c,i)=>i>=19&&c>0));pts=bg?3:2;k=bg?'بک‌گمون (مارس کامل)، ۳ امتیاز':'مارس! حریف هیچ مهره‌ای بیرون نبرده بود، ۲ امتیاز'}
+sc[w==1?0:1]+=pts;score();render();
+let t=(w==1?'تبریک! تو بردی 🎉 ':'حریف برد. ')+k+'.';const m=sc[0]>=5||sc[1]>=5;
+t+=m?(sc[0]>=5?' برنده‌ی کل مسابقه تویی! 🏆':' حریف کل مسابقه (تا ۵ امتیاز) رو برد.'):' برای ادامه «بازی جدید» رو بزن.';
+$('st').textContent=t;$('ct').textContent=t;$('coach').hidden=false;$('nx').hidden=true}
+function play(m,d,s){snd(s==1?220:160,.09);const bi=s==1?0:1,hitq=m.t!='off'&&s*b.p[m.t]==-1;b=apply(b,s,m);dice.splice(dice.indexOf(d),1);sel=null;
+if(b.off[bi]==15){win(s);return true}
+if(s==1){if(hitq)tip('hit','زدی! مهره‌ی حریف رفت وسط و باید قبل از هر حرکت دیگه برگرده. زدن، بهترین راه عقب انداختن حریفه.');
+let h=b.bar[0]==0;for(let i=7;i<=24;i++)if(b.p[i]>0)h=false;if(h)tip('home','همه‌ی مهره‌هات تو خانه‌ی خودتن (۱ تا ۶). حالا می‌تونی مهره‌ها رو بیرون ببری: مهره رو انتخاب کن و «بیرون ببر» بزن.')}
+else if(hitq)tip('hit2','حریف مهره‌ی تک تو رو زد! تا جاییه که می‌تونی مهره‌هات رو جفت نگه دار.');
+return false}
+function pick(t){if(sel==null)return;const x=dests(sel).filter(o=>o.t===t).sort((a,c)=>a.d-c.d)[0];if(!x)return;
+if(play({f:sel,t},x.d,1))return;render();if(!dice.length||!can()){busy=true;setTimeout(endTurn,500)}}
+$('bd').onclick=e=>{const p=e.target.dataset.p;if(p==null||turn!=1||!dice.length||over||busy)return;
+const f=p=='bar'?'bar':+p;
+if(sel!=null&&dests(sel).some(o=>o.t===f)){pick(f);return}
+const own=f=='bar'?b.bar[0]>0:b.p[f]>0;
+if(own&&(f=='bar'||!b.bar[0])&&dests(f).length){sel=f;render();if(f!='bar')tip('sel','خانه‌های سبز مقصدهای مجازن. روی یکی بزن.')}else{sel=null;render()}};
+$('offb').onclick=()=>pick('off');
+function ai(){const a=1+Math.floor(Math.random()*6),c=1+Math.floor(Math.random()*6);dice=a==c?[a,a,a,a]:[a,c];render();say('حریف تاس انداخت: '+fa(a)+' و '+fa(c));setTimeout(aiStep,700)}
+function ev(n){let v=10*n.bar[0]+6*n.off[1];for(let i=1;i<=24;i++){const c=-n.p[i];if(c>=2)v+=2;else if(c==1)v-=2;if(c>0)v+=0.01*c*i}return v}
+function aiStep(){if(over)return;let best=null;
+[...new Set(dice)].forEach(d=>moves(b,-1,d).forEach(m=>{const v=ev(apply(b,-1,m));if(!best||v>best.v)best={m,d,v}}));
+if(!best){endTurn();return}
+if(play(best.m,best.d,-1))return;render();dice.length?setTimeout(aiStep,550):setTimeout(endTurn,500)}
+init();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
